@@ -14,7 +14,7 @@
 
     - name: Debug variables
       ansible.builtin.include_tasks: debug/config.yml
-      when: needrestart_debug is defined and needrestart_debug
+      when: needrestart_debug is defined and needrestart_debug | bool
 
     - name: Manage needrestart main configration
       ansible.builtin.template:

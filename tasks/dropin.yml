@@ -17,7 +17,7 @@
       when: needrestart_debug is defined and needrestart_debug
 
     - name: Manage needrestart dropin configration
-      when: needrestart_dropin_config_options is defined and needrestart_dropin_config_options
+      when: needrestart_dropin_config_options is defined and needrestart_dropin_config_options | length > 0
       ansible.builtin.template:
         src: needrestart.dropin.conf.j2
         dest: "{{ needrestart_config_dir }}/conf.d/override.conf"
@@ -26,7 +26,7 @@
         mode: 0644
 
     - name: Manage needrestart dropin configration
-      when: needrestart_dropin_config_options is undefined or not needrestart_dropin_config_options
+      when: needrestart_dropin_config_options is undefined or not needrestart_dropin_config_options | length > 0
       ansible.builtin.file:
         path: "{{ needrestart_config_dir }}/conf.d/override.conf"
         state: absent
